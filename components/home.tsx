@@ -60,8 +60,6 @@ export const HomeComponent = () => {
           <span className="blue-text">now</span>
           {" · "}
           learning aws and typescript
-          {" — "}
-          doing the odin project
         </p>
       </section>
       {/* end now section */}

@@ -55,24 +55,35 @@ export interface MarkdownPostMetadataAndSlug {
 }
 
 // SONG
-export interface LastSong {
+export interface SpotifyTrack {
   name: string;
-  artist: { "#text": string };
-  album: { "#text": string };
-  url: string;
-  image: {
-    size: string;
-    "#text": string;
-  }[];
-  "@attr"?: {
-    nowplaying?: string;
+  album: {
+    name: string;
+    images: Array<{
+      url: string;
+      height: number;
+      width: number;
+    }>;
+  };
+  artists: Array<{
+    name: string;
+  }>;
+  external_urls: {
+    spotify: string;
   };
 }
 
-export interface LastFmResponse {
-  recenttracks: {
-    track: LastSong[];
-  };
+export interface SpotifyCurrentPlayingResponse {
+  is_playing: boolean;
+  progress_ms: number | null;
+  item: SpotifyTrack | null;
+}
+
+export interface SpotifyLastPlayedResponse {
+  items: Array<{
+    track: SpotifyTrack;
+    played_at: string;
+  }>;
 }
 
 // exposed to the frontend
@@ -83,4 +94,13 @@ export interface SongResponse {
   url: string;
   image: string;
   nowPlaying: boolean;
+}
+
+// auth
+export interface SpotifyTokenResponse {
+  access_token: string;
+  token_type: string;
+  expires_in: number;
+  refresh_token?: string;
+  scope: string;
 }
